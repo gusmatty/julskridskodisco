@@ -114,6 +114,8 @@
   .pay{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;padding:12px 16px;border-radius:12px;
     background:rgba(63,184,255,.12);border:1px solid rgba(63,184,255,.5)}
   .pay-ic{font-size:1.5rem;line-height:1.2}
+  .grid2 > .card{margin:0}
+  .grid2{margin:0 0 16px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
   footer{border-top:1px solid rgba(255,255,255,.1);padding:24px 0 40px;color:var(--muted);font-size:.95rem;text-align:center}
@@ -134,17 +136,31 @@
   .sponsors{margin-top:4px;position:relative;z-index:1}
   .sp-title{margin:0 0 8px;color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
   .sp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 0 18px rgba(63,184,255,.25)}
-  .sp{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;
+  .sp{height:84px;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;
     background:#fff;color:#5a6390;border:1px solid #e6e9f5;border-radius:12px;font-size:.85rem;font-weight:600}
-  .hero .sp img{width:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:0;box-shadow:none}
+  .hero .sp img{display:block;width:auto;height:auto;max-width:100%;max-height:60px;object-fit:contain;border-radius:0;box-shadow:none}
   a.sp{text-decoration:none;transition:transform .15s,box-shadow .15s}
   a.sp:hover,a.sp:focus-visible{transform:translateY(-2px);box-shadow:0 0 16px rgba(63,184,255,.6);outline:none}
   @media (max-width:760px){
     header{grid-template-columns:1fr;gap:12px}
     .sp-grid{grid-template-columns:repeat(2,1fr)}
-    .sp{aspect-ratio:2/1}
+    .sp{height:78px}
+    .hero .sp img{max-height:56px}
     .hero,.grid2{grid-template-columns:1fr}
     .hero{gap:20px}
+  }
+  @media (max-width:760px){
+    .wrap{padding:0 14px}
+    nav.tabs{position:static}
+    nav.tabs .wrap{flex-wrap:wrap;justify-content:center;overflow:visible;padding:10px 14px;gap:6px}
+    nav.tabs button{padding:7px 12px;font-size:.92rem;border-color:rgba(255,255,255,.15)}
+    .card{padding:16px}
+    section.panel{padding:24px 0 36px}
+    h2{font-size:1.5rem}
+    .map{height:300px}
+    .extras{justify-content:flex-start}
+    .grp-head{flex-wrap:wrap}
+    .menu .tillbehor{display:block}
   }
 </style>
 </head>
