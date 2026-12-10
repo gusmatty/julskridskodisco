@@ -7,8 +7,8 @@
 <meta name="description" content="Skridskodisco på Tunets IP lördag 19 december kl. 17:00–19:00. Musik, ljus och skridskoåkning för hela familjen. Arrangör: Borlänge Bandy.">
 <meta property="og:title" content="Skridskodisco på Tunets IP – 19/12 kl. 17–19">
 <meta property="og:description" content="Musik, ljus och skridskoåkning för hela familjen. Välkommen!">
-<meta property="og:image" content="https://gusmatty.github.io/julskridskodisco/affisch.jpg">
-<meta property="og:url" content="https://gusmatty.github.io/julskridskodisco/">
+<meta property="og:image" content="https://skridskodisco.borlangebandy.se/affisch.jpg">
+<meta property="og:url" content="https://skridskodisco.borlangebandy.se/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
@@ -120,6 +120,7 @@
 
   footer{border-top:1px solid rgba(255,255,255,.1);padding:24px 0 40px;color:var(--muted);font-size:.95rem;text-align:center}
   footer a{margin:0 8px}
+  .besok{margin-top:14px;font-size:.8rem;opacity:.6;min-height:1em}
 
   .extras{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:16px 0 0}
   .tomte-box{display:flex;align-items:center;gap:10px;background:rgba(227,38,47,.16);border:2px solid #e3262f;
@@ -391,7 +392,7 @@
         <h3 style="margin-top:0">Fika</h3>
         <ul class="menu">
           <li><span>Kaka / bulle</span><span class="dots"></span><span class="pris">15 kr</span></li>
-          <li><span>Godis</span><span class="dots"></span><span class="pris">20 kr</span></li>
+          <li><span>Diverse godis till försäljning</span></li>
         </ul>
       </div>
       <div class="card">
@@ -406,9 +407,9 @@
       <div class="card">
         <h3 style="margin-top:0">Kalla drycker</h3>
         <ul class="menu">
-          <li><span>Läsk</span><span class="dots"></span><span class="pris">20 kr</span></li>
+          <li><span>Läsk</span><span class="dots"></span><span class="pris">15 kr</span></li>
           <li><span>Loka</span><span class="dots"></span><span class="pris">15 kr</span></li>
-          <li><span>Saft</span><span class="dots"></span><span class="pris">10 kr</span></li>
+          <li><span>Festis</span><span class="dots"></span><span class="pris">10 kr</span></li>
         </ul>
       </div>
     </div>
@@ -606,6 +607,7 @@
     <p style="margin:0 0 14px"><a href="mailto:info@borlangebandy.se">info@borlangebandy.se</a></p>
     Arrangör: Borlänge-Stora Tuna BK · Tunets IP, Paradgatan 6, Borlänge<br>
     <a href="https://borlangebandy.se" target="_blank" rel="noopener">borlangebandy.se</a>
+    <div id="besok" class="besok" aria-label="Antal besök"></div>
   </div>
 </footer>
 
@@ -648,5 +650,15 @@
   }
   tick(); setInterval(tick, 30000);
 </script>
+<script>
+  // Synlig besöksräknare (visar bara en siffra)
+  fetch('https://skridskodisco.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.count) document.getElementById('besok').textContent = d.count; })
+    .catch(() => {});
+</script>
+<!-- Besöksstatistik (GoatCounter, utan cookies) -->
+<script data-goatcounter="https://skridskodisco.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
